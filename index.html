@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zingo – Food delivered at the speed of hunger</title>
+<meta name="description" content="Zingo is a responsive online food delivery website built with HTML5, CSS3 and JavaScript ES6.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">zingo<span>.</span></a>
+  <button class="loc" aria-label="Delivery location">📍 Chennai ▾</button>
+  <label class="search"><span class="sr">Search</span>
+    <input id="search" type="search" placeholder="Search biryani, dosa, pizza…"></label>
+  <button id="theme" class="icon" aria-label="Toggle dark mode">🌙</button>
+  <button id="cartBtn" class="cart-btn" aria-label="Open cart">🛒 <b id="cartCount">0</b></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="pill">🛵 Avg. delivery in 28 min</p>
+      <h1>Hungry? <br>We’re already<br>on the way.</h1>
+      <p class="sub">Order from the best kitchens in town. Hot, fresh and tracked to your door.</p>
+      <a href="#restaurants" class="btn">Order now</a>
+      <div class="stats"><div><b>500+</b> kitchens</div><div><b>4.6★</b> avg. rating</div><div><b>₹0</b> on first delivery</div></div>
+    </div>
+    <div class="plate" aria-hidden="true">
+      <div class="ring"></div>
+      <span class="f f1">🍛</span><span class="f f2">🍕</span><span class="f f3">🍔</span>
+      <span class="f f4">🥞</span><span class="f f5">🍰</span><span class="f f6">🥡</span>
+      <div class="rider">🛵💨</div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>What’s on your mind?</h2>
+    <div id="cats" class="cats"></div>
+  </section>
+
+  <section class="wrap offers">
+    <div class="offer o1"><h3>FIRST50</h3><p>50% off up to ₹100 on your first order</p></div>
+    <div class="offer o2"><h3>SAVE20</h3><p>Flat 20% off on orders above ₹400</p></div>
+    <div class="offer o3"><h3>Free dessert</h3><p>With every order above ₹600</p></div>
+  </section>
+
+  <section class="wrap" id="restaurants">
+    <div class="bar">
+      <h2>Kitchens near you <small id="resCount"></small></h2>
+      <div class="filters">
+        <button class="chip" data-f="veg">🟢 Pure veg</button>
+        <button class="chip" data-f="rate">⭐ 4.5+</button>
+        <button class="chip" data-f="fast">⚡ Under 30 min</button>
+        <select id="sort" aria-label="Sort"><option value="">Sort: Relevance</option><option value="r">Rating</option><option value="t">Delivery time</option></select>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section class="wrap how">
+    <h2>How Zingo works</h2>
+    <ol>
+      <li><span>🔍</span><b>Pick a kitchen</b><p>Browse by craving, rating or speed.</p></li>
+      <li><span>🛒</span><b>Fill your cart</b><p>Add dishes and apply a coupon.</p></li>
+      <li><span>🛵</span><b>Track delivery</b><p>Your order arrives hot at your door.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer><div class="logo">zingo<span>.</span></div><p>Mini project · HTML5 · CSS3 · JavaScript ES6 · Made with ❤️ in Chennai</p></footer>
+
+<div id="overlay" class="overlay"></div>
+<aside id="drawer" class="drawer" aria-label="Cart">
+  <div class="d-head"><h3>Your cart</h3><button class="icon" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div id="cartItems" class="d-body"></div>
+  <div class="d-foot">
+    <div class="coupon"><input id="coupon" placeholder="Coupon (FIRST50 / SAVE20)"><button id="apply" class="chip">Apply</button></div>
+    <div id="bill"></div>
+    <button id="checkout" class="btn full">Place order</button>
+  </div>
+</aside>
+<div id="modal" class="modal" role="dialog" aria-modal="true"><div id="modalBox" class="box"></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
